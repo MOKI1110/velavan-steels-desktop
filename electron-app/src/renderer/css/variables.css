@@ -1,0 +1,13 @@
+:root {
+    --bg-color: #0f172a;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --primary: #ef4444;
+    /* Matches the red in the image brand */
+    --primary-hover: #dc2828;
+    --success: #10b981;
+    --font-family: 'Roboto', sans-serif;
+    --border-color: rgba(255, 255, 255, 0.2);
+}

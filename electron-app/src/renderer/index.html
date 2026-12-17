@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velavan Steels Quotation</title>
+
+    <!-- PWA Setup -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#3b82f6">
+    <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../assets/icon.svg">
+
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/quotation.css">
+    <link rel="stylesheet" href="./css/buttons.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <link rel="stylesheet" href="./css/print.css">
+</head>
+
+<body>
+
+    <button class="btn-refresh no-print" title="Refresh Page">
+        <img class="refresh-icon-static" src="../../assets/icons8-refresh.svg" alt="Refresh" width="18" height="18" style="border-radius: 4px;">
+        <img class="refresh-icon-gif" src="../../assets/icons8-refresh.gif" alt="Refresh" width="18" height="18" style="border-radius: 4px;">
+        Refresh
+    </button>
+
+    <button class="btn-update no-print" title="Check for Updates">
+        <span class="update-text">Check for Updates</span>
+        <span class="update-spinner" style="display:none; font-size:12px;"> ⏳</span>
+    </button>
+
+    <!-- Update Progress UI -->
+    <div id="update-progress-container" class="no-print" style="display:none; position:fixed; top:70px; right:20px; background:#2b2e3b; padding:12px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); z-index:100; width: 250px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);">
+        <div style="font-size: 0.9rem; font-weight: bold; margin-bottom: 8px; color: #fff;">Downloading Update... <span id="update-percent">0</span>%</div>
+        <div style="width: 100%; background: rgba(0,0,0,0.4); border-radius: 4px; height: 10px; overflow: hidden;">
+            <div id="update-progress-bar" style="width: 0%; height: 100%; background: var(--primary); transition: width 0.3s ease;"></div>
+        </div>
+    </div>
+
+    <div id="print-area" class="glass-panel">
+        <div class="invoice-border">
+
+            <!-- Company Header -->
+            <div class="company-header" style="position: relative; padding: 24px; text-align: center;">
+                <div
+                    style="color: var(--primary); font-size: 1.9rem; font-weight: 800; text-transform: uppercase; margin-bottom: 12px; letter-spacing: 1px;">
+                    VELAVAN STEELS
+                </div>
+                <div style="font-weight: 600; font-size: 1.05rem; margin-bottom: 12px; letter-spacing: 0.5px;">
+                    93/2, Sathy Main Road, Saravanampatti, Coimbatore - 641 035
+                </div>
+                <div style="font-weight: bold; font-size: 1rem; margin-bottom: 12px;">
+                    GSTIN : <span class="text-red">33ADUFS6139F1ZP</span>
+                </div>
+                <div style="font-weight: bold; font-size: 1rem; margin-bottom: 12px;">
+                    E-Mail : <span class="text-red">srivelavansteels2018@gmail.com</span>
+                </div>
+                <div style="font-weight: bold; font-size: 1rem;">
+                    Contact : <span class="text-red">9941088834</span> /
+                    <span class="text-red">9047088834</span>
+                </div>
+            </div>
+
+            <!-- Data Grid -->
+            <table class="grid-table">
+                <thead>
+                    <tr>
+                        <td class="brand-label-cell">BRAND</td>
+                        <td colspan="4" class="brand-input-cell" style="position: relative; text-align: center;">
+                            <span id="brand-print-display" class="print-only text-red"
+                                style="font-weight: bold; text-align: center; width: 100%; font-size: 1.4rem;"></span>
+                            <select id="brand-select" class="no-print">
+                                <option disabled selected value="">-- Select Brand --</option>
+                                <option>JSW NEO STEEL 550D</option>
+                                <option>AMMAN-TRY FE550XD</option>
+                                <option>INDROLA FE550D</option>
+                                <option>SHYAM STEEL FE550D</option>
+                                <option>TATA TISCON FE550D</option>
+                                <option>PRIME GOLD FE550D</option>
+                                <option>VIZAG FE550D/500D</option>
+                                <option>Other Brands</option>
+                            </select>
+                            <input type="text" id="other-brand-input" class="no-print"
+                                placeholder="Type Brand Name..."
+                                style="display: none; width: 100%; margin-top: 6px; font-size: 1rem; font-weight: bold; padding: 6px 10px; border-radius: 4px; background: transparent; border: 1px solid var(--primary); color: var(--primary); text-align: center; box-sizing: border-box;">
+                            <select id="unit-toggle" class="no-print"
+                                style="display: none; margin-left: 10px; width: 70px; font-size: 0.8rem; padding: 4px 6px; border-radius: 4px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.15); color: var(--text-main); cursor: pointer;">
+                                <option value="kg">Kgs</option>
+                                <option value="pcs">Pcs</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th class="col-dia">Section</th>
+                        <th class="col-nos">Quantity<br>(No's)</th>
+                        <th class="col-wt">Weight<br>(Kg)</th>
+                        <th class="col-rate" id="rate-header">Rate / Kg</th>
+                        <th class="col-val">Value</th>
+                    </tr>
+                </thead>
+                <tbody id="grid-body">
+                    <!-- Rows injected via JS -->
+                </tbody>
+
+                <!-- Summary Footers -->
+                <tbody>
+                    <tr>
+                        <td colspan="2" class="text-center text-red" style="font-weight: bold; font-size: 1rem;">
+                            Approx Gross Weight (Kg)
+                        </td>
+                        <td class="text-red val-display" id="gross-weight">0</td>
+                        <td class="summary-label">SUB VALUE</td>
+                        <td class="val-total" id="sub-value">0</td>
+                    </tr>
+                    <tr>
+                        <td colspan="3" rowspan="2" class="approx-text text-red">
+                            HANDLING CHARGES
+                        </td>
+                        <td class="summary-label">
+                            LOADING
+                            <div class="no-print" style="margin-top: 6px;">
+                                <label class="switch">
+                                    <input type="checkbox" id="loading-toggle" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </td>
+                        <td id="loading-cell"><span id="loading" class="val-total"
+                                style="display:block; text-align:right; font-weight:600; padding-right:8px;">0</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="summary-label">
+                            UNLOADING
+                            <div class="no-print" style="margin-top: 6px;">
+                                <label class="switch">
+                                    <input type="checkbox" id="unloading-toggle" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </td>
+                        <td id="unloading-cell"><span id="unloading" class="val-total"
+                                style="display:block; text-align:right; font-weight:600; padding-right:8px;">0</span>
+                        </td>
+                    </tr>
+                    <tr id="freight-row">
+                        <td colspan="3" class="no-freight-text" id="freight-label">
+                            <span id="freight-text">FREIGHT CHARGES APPLICABLE</span>
+                            <div style="font-size: 0.75rem; margin-top: 8px; color: var(--text-main); font-weight: normal; display: flex; align-items: center; justify-content: center; gap: 8px;"
+                                class="no-print">
+                                <label>Include Freight?</label>
+                                <label class="switch">
+                                    <input type="checkbox" id="freight-toggle" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </td>
+                        <td class="summary-label" id="freight-summary-col">FREIGHT</td>
+                        <td id="freight-value-cell">
+                            <span id="freight-display" class="val-total"
+                                style="display:none; text-align:right; font-weight:600; padding-right:8px;">0</span>
+
+                            <input type="text" id="freight" value="0" class="no-print"
+                                style="display:block; text-align:right; padding-right:7px; width:100px; margin-left:auto;">
+                        </td>
+                    </tr>
+                    <tr id="discount-row" style="display: none;">
+                        <td colspan="3" class="no-freight-text">
+                            <span id="discount-text">DISCOUNT APPLIED</span>
+                            <span id="discount-percent-display"
+                                style="font-size: 0.85rem; margin-left: 5px; color: #000 !important;"></span>
+                            <div style="font-size: 0.75rem; margin-top: 8px; color: var(--text-main); font-weight: normal;"
+                                class="no-print">
+                                <label style="margin-right: 5px;">Discount %</label>
+                                <input type="number" id="discount-percent" value="0" step="0.01" min="0" max="100"
+                                    style="width: 65px; font-size: 0.7rem; padding: 2px 4px; border-radius: 4px; background: #fff; color: #000; border: 1px solid #ccc; text-align: center;">
+                            </div>
+                        </td>
+                        <td class="summary-label">DISCOUNT</td>
+                        <td class="val-total" id="discount-value" style="color: green; font-weight: bold;">0</td>
+                    </tr>
+                    <tr>
+                        <td colspan="3" class="gst-text">RATES ARE INCLUSIVE OF 18% GST</td>
+                        <td class="summary-label text-red">TOTAL VALUE</td>
+                        <td class="text-red val-total" id="total-value" style="font-size: 1.1rem;">0</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Bank Details -->
+            <div class="bank-details">
+                <div class="bank-title">BANK DETAILS</div>
+                <div class="bank-grid">
+                    <div class="bank-col" style="text-align: center; padding: 10px;">
+                        <div
+                            style="text-align: center; font-weight: bold; margin-bottom: 10px; font-size: 1.05rem; width: 100%;">
+                            CITY UNION BANK</div>
+                        <div style="display: inline-block; text-align: left;">
+                            <div class="bank-row"><span>A/C NO :</span>
+                                <div class="bank-val">510909010106772</div>
+                            </div>
+                            <div class="bank-row"><span>IFSC :</span>
+                                <div class="bank-val">CIUB0000325</div>
+                            </div>
+                            <div class="bank-row"><span>BRANCH :</span>
+                                <div class="bank-val">SARAVANAMPATTI</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bank-col"></div>
+                </div>
+            </div>
+            <div style="border-top: 2px solid var(--border-color); margin-top: 0;"></div>
+
+            <div class="footer-date" id="date-footer">
+                Rate Valid For One Day Only - <span id="current-date"></span>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="action-footer no-print">
+        <button class="btn-action print">
+            <span><img src="../../assets/print.png" alt="Print logo"></span> Print
+        </button>
+
+        <button class="btn-action download">
+            <span><img src="../../assets/pdf.png" alt="PDF logo"></span> Download PDF
+        </button>
+
+        <button class="btn-action whatsapp">
+            <span><img src="../../assets/whatsapp.png" alt="WhatsApp logo"></span> Send via WhatsApp
+        </button>
+
+        <div class="email-group no-print">
+            <div class="btn-action email-trigger">
+                <span><img src="../../assets/email.png" alt="Email logo"></span> Email
+            </div>
+            <div class="email-input-area">
+                <input type="email" id="email-recipient" class="email-input" placeholder="Recipient mail id">
+                <button class="btn-send-mini">
+                    <img src="../../assets/send.png" alt="Send">
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Local PDF libraries for fallback/mobile WebView generation -->
+    <script src="../../libs/html2canvas.min.js"></script>
+    <script src="../../libs/jspdf.umd.min.js"></script>
+    <script type="module" src="./js/app.js"></script>
+
+</body>
+
+</html>

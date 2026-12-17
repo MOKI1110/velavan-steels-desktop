@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-family);
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image:
+        radial-gradient(circle at 15% 50%, rgba(239, 68, 68, 0.15), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(15, 23, 42, 0.15), transparent 25%);
+    background-attachment: fixed;
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    padding: 2px;
+}
+
+.invoice-border {
+    border: 2px solid var(--border-color);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Forms & Inputs */
+input {
+    background: rgba(15, 23, 42, 0.4);
+    border: 1px solid transparent;
+    color: var(--text-main);
+    padding: 4px 10px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    outline: none;
+    width: 100%;
+}
+
+input:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+input:focus {
+    border-color: var(--primary);
+    background: rgba(15, 23, 42, 0.6);
+}
+
+/* Hidden input spin buttons */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+    display: none !important;
+}
+
+.text-red {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.print-only {
+    display: none;
+}
+
+.text-center {
+    text-align: center !important;
+}
