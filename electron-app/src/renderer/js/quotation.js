@@ -73,13 +73,14 @@ export function getBrandName() {
 }
 
 export function toggleFreight() {
-    const toggle = document.getElementById('freight-toggle').checked ? 'yes' : 'no';
+    const toggle = document.getElementById('freight-toggle').value;
     const textSpan = document.getElementById('freight-text');
     const input = document.getElementById('freight');
     const display = document.getElementById('freight-display');
 
     if (toggle === 'yes') {
         textSpan.innerText = 'FREIGHT CHARGES APPLICABLE';
+
         input.style.display = 'block';
         display.style.display = 'none';
 
@@ -92,12 +93,27 @@ export function toggleFreight() {
         input.style.textAlign = 'right';
         input.style.padding = '4px 7px 4px 10px';
         input.style.fontWeight = '600';
+
+    } else if (toggle === 'extra') {
+        textSpan.innerText = 'EXTRA';
+
+        input.style.display = 'none';
+
+        display.style.display = 'block';
+        display.innerHTML =
+            '<span class="text-red" style="font-weight:bold;">EXTRA</span>';
+
     } else {
         textSpan.innerText = 'NO FREIGHT CHARGES';
+
         input.style.display = 'none';
-        input.value = 0;
+        input.value = '0';
+
         display.style.display = 'block';
+        display.innerHTML =
+            '<span class="text-red" style="font-weight:bold;">FREE</span>';
     }
+
     calculateAll();
 }
 
@@ -127,7 +143,7 @@ export function toggleBrand() {
     }
 
     updateBrandPrintDisplay();
-    document.getElementById('freight-toggle').checked = true;
+    document.getElementById('freight-toggle').value = 'yes';
     toggleFreight();
     calculateAll();
 }

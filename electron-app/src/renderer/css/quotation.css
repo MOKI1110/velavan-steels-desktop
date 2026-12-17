@@ -260,17 +260,60 @@
     transition: .2s;
 }
 
-input:checked + .slider {
+input:checked+.slider {
     background-color: var(--primary);
 }
 
-input:checked + .slider:before {
+input:checked+.slider:before {
     transform: translateX(26px);
 }
 
-input:checked + .slider:after {
+input:checked+.slider:after {
     content: "YES";
     color: white;
     left: 8px;
     right: auto;
+}
+
+/* --- Customer Details --- */
+
+.customer-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.customer-details input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(0, 0, 0, 0.2);
+    color: var(--text-main);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+/* Live preview row */
+.customer-print-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 8px;
+    padding: 4px 0;
+    font-weight: bold;
+    font-size: 1rem;
+    align-items: center;
+}
+
+.customer-print-row>span {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: left;
 }

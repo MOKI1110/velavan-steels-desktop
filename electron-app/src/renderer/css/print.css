@@ -108,6 +108,26 @@
         display: block !important;
     }
 
+    /* Customer live preview becomes the printed customer row */
+    .customer-details {
+        display: none !important;
+    }
+
+    .customer-print-row {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        gap: 10px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        margin-bottom: 8px !important;
+        padding: 4px 0 !important;
+    }
+
+    .customer-print-row>span {
+        width: 100% !important;
+        text-align: left !important;
+    }
+
     #freight-display {
         display: block !important;
     }
@@ -190,5 +210,9 @@
     #discount-value,
     #total-value {
         padding-right: 13px !important;
+    }
+
+    .customer-print-hidden {
+        display: none !important;
     }
 }
