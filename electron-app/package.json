@@ -1,6 +1,6 @@
 {
   "name": "velavan-steels-quotation",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "Quotation application for Velavan Steels",
   "main": "src/main/main.js",
   "scripts": {
@@ -25,7 +25,7 @@
         "provider": "github",
         "owner": "MOKI1110",
         "repo": "velavan-steels-desktop",
-        "releaseType": "release"
+        "releaseType": "draft"
       }
     ],
     "win": {
