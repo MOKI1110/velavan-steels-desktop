@@ -22,8 +22,16 @@ npm start
 ```
 
 ### 4. Bump version & push tag
+Choose the version bump based on your changes (`MAJOR.MINOR.PATCH`):
 ```powershell
-npm version patch
+npm version patch   # bug fix: 1.4.1 -> 1.4.2
+# OR
+npm version minor   # new feature: 1.4.1 -> 1.5.0
+# OR
+npm version major   # breaking change: 1.4.1 -> 2.0.0
+# OR
+npm version 1.6.0   # set an exact version
+
 git push origin main --tags
 ```
 
@@ -40,3 +48,16 @@ git push origin main --tags
 
 ### 6. Publish the draft on GitHub
 Go to the repository's **Releases** page on GitHub, review the draft release (confirming `.exe` and `latest.yml` are attached), and click **Publish release**.
+
+### 7. Undo / Delete a version (if bumped by mistake)
+1. **Delete local tag & undo the `npm version` commit** (before pushing):
+   ```powershell
+   git tag -d v1.4.2
+   git reset --hard HEAD~1
+   ```
+2. **Delete the tag from GitHub** (if already pushed):
+   ```powershell
+   git push origin --delete v1.4.2
+   ```
+3. **Delete the GitHub Release** (if created):
+   Go to **Releases** on GitHub, open the release, and click **Delete**.
